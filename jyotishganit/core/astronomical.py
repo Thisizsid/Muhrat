@@ -27,9 +27,17 @@ def _get_data_directory():
     """
     Get platform-appropriate data directory for astronomical files.
     
+    Checks JYOTISHGANIT_DATA_DIR env var first (used in Docker/Railway),
+    then falls back to platform-specific conventions.
+    
     Returns:
         str: Path to the data directory following platform conventions
     """
+    # Allow override via environment variable (Docker / Railway)
+    env_dir = os.environ.get('JYOTISHGANIT_DATA_DIR')
+    if env_dir:
+        return env_dir
+
     system = platform.system()
     
     if system == "Windows":

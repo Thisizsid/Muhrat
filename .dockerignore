@@ -1,0 +1,52 @@
+# Version control
+.git
+.github
+.gitignore
+
+# Python artifacts
+__pycache__
+*.py[cod]
+*.egg-info
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing / coverage
+tests/
+htmlcov/
+.coverage
+.pytest_cache/
+.tox/
+.nox/
+
+# Dev tools
+.mypy_cache/
+.agents/
+
+# Large data files (downloaded at build time instead)
+hip_main.dat
+hip_main.dat.download
+*.bsp
+*.dat
+
+# Graphify knowledge graph
+graphify-out/
+
+# Documentation / non-runtime
+README.md
+CHANGELOG.md
+LICENSE
+requirements-dev.txt
+*.md

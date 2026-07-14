@@ -22,3 +22,6 @@ twine>=4.0.0
 # Security
 safety>=2.0.0
 bandit>=1.7.0
+
+# Codebase Intelligence
+graphifyy @ git+https://github.com/safishamsi/graphify.git

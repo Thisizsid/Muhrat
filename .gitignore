@@ -131,3 +131,9 @@ Thumbs.db
 *.bsp
 *.dat
 *.log
+
+# Dev agents and local graphs
+.agents/
+graphify-out/
+*.download
+
