@@ -44,9 +44,7 @@ hip_main.dat.download
 # Graphify knowledge graph
 graphify-out/
 
-# Documentation / non-runtime
-README.md
+# Documentation / non-runtime (keep README.md — needed by setup.py)
 CHANGELOG.md
 LICENSE
 requirements-dev.txt
-*.md

@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 from typing import Tuple
 from functools import lru_cache
 
-from skyfield.api import load, Star
+from skyfield.api import Star
 from skyfield.data import hipparcos
 
 from jyotishganit.core.constants import (
@@ -25,7 +25,7 @@ from jyotishganit.core.models import Panchanga
 
 
 # Use global Skyfield objects from core.astronomical
-from jyotishganit.core.astronomical import get_timescale, get_ephemeris
+from jyotishganit.core.astronomical import get_timescale, get_ephemeris, loader as _loader
 
 def _get_sun():
     """Get sun object from ephemeris."""
@@ -34,7 +34,7 @@ def _get_sun():
 @lru_cache(maxsize=None)
 def get_spica_star_object():
     """Loads the Hipparcos star catalog and returns the Skyfield Star object for Spica."""
-    with load.open(hipparcos.URL) as f:
+    with _loader.open(hipparcos.URL) as f:
         df = hipparcos.load_dataframe(f)
     spica_df = df.loc[65474]
     return Star.from_dataframe(spica_df)

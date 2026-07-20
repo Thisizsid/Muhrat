@@ -1,8 +1,11 @@
 from setuptools import setup, find_packages
 
-# Read README
-with open("README.md", "r", encoding="utf-8") as fh:
-    long_description = fh.read()
+# Read README (gracefully handle missing file in Docker builds)
+try:
+    with open("README.md", "r", encoding="utf-8") as fh:
+        long_description = fh.read()
+except FileNotFoundError:
+    long_description = "High precision Vedic astrology calculations in Python."
 
 
 

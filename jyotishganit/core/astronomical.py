@@ -94,7 +94,7 @@ def get_ephemeris():
 @lru_cache(maxsize=None)
 def _get_spica() -> Star:
     """Get cached Spica star object - matches original implementation."""
-    with load.open(hipparcos.URL) as f:
+    with loader.open(hipparcos.URL) as f:
         df = hipparcos.load_dataframe(f)
     # HIP 65474 is the Hipparcos catalog number for Spica (Alpha Virginis)
     spica_df = df.loc[65474]
